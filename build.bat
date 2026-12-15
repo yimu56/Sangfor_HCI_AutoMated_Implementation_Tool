@@ -1,48 +1,47 @@
 @echo off
-chcp 65001 >nul
 setlocal
 
 REM ============================================================
-REM  æ·±ä¿¡æœè¶…èžåˆè®¾å¤‡ç®¡ç†å·¥å…· â€”â€” ä¸€é”®æž„å»º
-REM  ä¾èµ–ï¼šGo 1.21+ï¼ˆæ— éœ€ gccï¼Œæœ¬é¡¹ç›® CGO_ENABLED=0ï¼‰
+REM  ÉîÐÅ·þ³¬ÈÚºÏÉè±¸¹ÜÀí¹¤¾ß ¡ª¡ª Ò»¼ü¹¹½¨
+REM  ÒÀÀµ£ºGo 1.21+£¨ÎÞÐè gcc£¬±¾ÏîÄ¿ CGO_ENABLED=0£©
 REM ============================================================
 
 cd /d "%~dp0"
 
 where go >nul 2>nul
 if errorlevel 1 (
-    echo [é”™è¯¯] æœªæ‰¾åˆ° go å‘½ä»¤ï¼Œè¯·å…ˆå®‰è£… Go 1.21+ å¹¶åŠ å…¥ PATHã€‚
-    echo        ä¸‹è½½åœ°å€: https://go.dev/dl/
+    echo [´íÎó] Î´ÕÒµ½ go ÃüÁî£¬ÇëÏÈ°²×° Go 1.21+ ²¢¼ÓÈë PATH¡£
+    echo        ÏÂÔØµØÖ·: https://go.dev/dl/
     exit /b 1
 )
 
-for /f "tokens=*" %%v in ('go version') do echo [ä¿¡æ¯] %%v
+for /f "tokens=*" %%v in ('go version') do echo [ÐÅÏ¢] %%v
 
-REM å›½å†…ç½‘ç»œè®¿é—® proxy.golang.org å¸¸è¶…æ—¶ï¼Œè‡ªåŠ¨åˆ‡åˆ° goproxy.cn
+REM ¹úÄÚÍøÂç·ÃÎÊ proxy.golang.org ³£³¬Ê±£¬×Ô¶¯ÇÐµ½ goproxy.cn
 set GOPROXY=https://goproxy.cn,direct
 set CGO_ENABLED=0
 
 echo.
-echo [1/3] ä¸‹è½½ä¾èµ– ...
+echo [1/3] ÏÂÔØÒÀÀµ ...
 go mod download
 if errorlevel 1 goto :fail
 
 echo.
-echo [2/3] é™æ€æ£€æŸ¥ ...
+echo [2/3] ¾²Ì¬¼ì²é ...
 go vet ./...
 if errorlevel 1 goto :fail
 
 echo.
-echo [3/3] ç¼–è¯‘ï¼ˆGUI å­ç³»ç»Ÿï¼Œè¿è¡Œæ—¶æ— æŽ§åˆ¶å°é»‘æ¡†ï¼‰...
+echo [3/3] ±àÒë£¨GUI ×ÓÏµÍ³£¬ÔËÐÐÊ±ÎÞ¿ØÖÆÌ¨ºÚ¿ò£©...
 go build -trimpath -ldflags "-H windowsgui -s -w" -o sangfor-ifaces-gui.exe .
 if errorlevel 1 goto :fail
 
 echo.
-echo [å®Œæˆ] äº§ç‰©: %cd%\sangfor-ifaces-gui.exe
-echo        åŒå‡»å³å¯è¿è¡Œã€‚
+echo [Íê³É] ²úÎï: %cd%\sangfor-ifaces-gui.exe
+echo        Ë«»÷¼´¿ÉÔËÐÐ¡£
 exit /b 0
 
 :fail
 echo.
-echo [å¤±è´¥] æž„å»ºæœªé€šè¿‡ï¼Œè¯·æŸ¥çœ‹ä¸Šæ–¹é”™è¯¯ä¿¡æ¯ã€‚
+echo [Ê§°Ü] ¹¹½¨Î´Í¨¹ý£¬Çë²é¿´ÉÏ·½´íÎóÐÅÏ¢¡£
 exit /b 1
